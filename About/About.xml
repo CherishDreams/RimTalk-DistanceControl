@@ -2,9 +2,10 @@
 <ModMetaData>
     <name>RimTalk Distance Control</name>
     <author>幽瑜</author>
-    <modVersion>1.0.3</modVersion>
+    <modVersion>1.0.4</modVersion>
     <supportedVersions>
         <li>1.6</li>
+        <li>1.7</li>
     </supportedVersions>
     <packageId>youyu.rimtalk.distancecontrol</packageId>
     <description>
