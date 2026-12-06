@@ -22,7 +22,7 @@
 
   <!-- Announcement Hearing Range -->
   <RimTalkDC.Label.AnnouncementHearingRange>Announcement Hearing Range</RimTalkDC.Label.AnnouncementHearingRange>
-  <RimTalkDC.Desc.AnnouncementHearingRange>Hearing range for announcement-type conversations</RimTalkDC.Desc.AnnouncementHearingRange>
+  <RimTalkDC.Desc.AnnouncementHearingRange>Hearing range for non-player announcements. Note: since RimTalk v1.4.7, player announcements reach the whole colony and ignore this setting.</RimTalkDC.Desc.AnnouncementHearingRange>
 
   <!-- Context Collection Distance -->
   <RimTalkDC.Label.ContextDistance>Context Collection Distance</RimTalkDC.Label.ContextDistance>
@@ -30,7 +30,7 @@
 
   <!-- Block Slighted Debuff -->
   <RimTalkDC.Label.BlockSlightedDebuff>Block Slighted Debuff</RimTalkDC.Label.BlockSlightedDebuff>
-  <RimTalkDC.Desc.BlockSlightedDebuff>When enabled, RimTalk's Slighted thought will be blocked</RimTalkDC.Desc.BlockSlightedDebuff>
+  <RimTalkDC.Desc.BlockSlightedDebuff>When enabled, RimTalk's Slighted thought will be blocked. Use together with RimTalk's "Apply mood and social effects" option — only the negative effect is blocked, while positive ones (chitchat, kind words) still apply.</RimTalkDC.Desc.BlockSlightedDebuff>
 
   <!-- Buttons -->
   <RimTalkDC.Button.ResetAll>Reset All to Defaults</RimTalkDC.Button.ResetAll>

@@ -22,7 +22,7 @@
 
   <!-- 公告/广播听距范围 -->
   <RimTalkDC.Label.AnnouncementHearingRange>公告/广播听距范围</RimTalkDC.Label.AnnouncementHearingRange>
-  <RimTalkDC.Desc.AnnouncementHearingRange>公告类对话的听觉检测范围，影响听到广播的小人数量</RimTalkDC.Desc.AnnouncementHearingRange>
+  <RimTalkDC.Desc.AnnouncementHearingRange>非玩家来源公告的听觉检测范围。注意：RimTalk v1.4.7+ 中玩家发送的公告默认覆盖全殖民地，不受此设置限制。</RimTalkDC.Desc.AnnouncementHearingRange>
 
   <!-- 环境上下文采集距离 -->
   <RimTalkDC.Label.ContextDistance>环境上下文采集距离</RimTalkDC.Label.ContextDistance>
@@ -30,7 +30,7 @@
 
   <!-- 拦截被忽视debuff -->
   <RimTalkDC.Label.BlockSlightedDebuff>拦截被忽视debuff</RimTalkDC.Label.BlockSlightedDebuff>
-  <RimTalkDC.Desc.BlockSlightedDebuff>开启后，RimTalk 施加的 Slighted（被忽视/被轻视）负面思想将被拦截</RimTalkDC.Desc.BlockSlightedDebuff>
+  <RimTalkDC.Desc.BlockSlightedDebuff>开启后，RimTalk 施加的 Slighted（被忽视/被轻视）负面思想将被拦截。配合原版「影响心情与社交」开启时使用，仅屏蔽负面影响，保留闲聊、赞美等正面效果。</RimTalkDC.Desc.BlockSlightedDebuff>
 
   <!-- 按钮 -->
   <RimTalkDC.Button.ResetAll>全部恢复默认值</RimTalkDC.Button.ResetAll>
