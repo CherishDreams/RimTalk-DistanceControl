@@ -208,6 +208,7 @@ namespace RimTalkDistanceControl
             success += TryPatch(harmony, "PawnSelector.GetNearbyPawnsInternal", typeof(Patch_PawnSelector_GetNearbyPawnsInternal)) ? 1 : 0; total++;
             success += TryPatch(harmony, "ContextHelper.CollectNearbyContext", typeof(Patch_ContextHelper_CollectNearbyContext)) ? 1 : 0; total++;
             success += TryPatch(harmony, "MemoryThoughtHandler.TryGainMemory", typeof(Patch_MemoryThoughtHandler_TryGainMemory)) ? 1 : 0; total++;
+            success += TryPatch(harmony, "InteractionLogPatch.IsRecipientNearbyAndTalkable", typeof(Patch_InteractionLogPatch_IsRecipientNearbyAndTalkable)) ? 1 : 0; total++;
 
             if (success == total)
                 Log.Message($"[RimTalk Distance Control] All {total} Harmony patches applied successfully.");
@@ -338,6 +339,13 @@ namespace RimTalkDistanceControl
         {
             try
             {
+                // Match upstream v1.4.7 guard: unspawned pawns have no valid position/room
+                if (pawn1 == null || !pawn1.Spawned)
+                {
+                    __result = new List<Pawn>();
+                    return false;
+                }
+
                 int maxResults = Math.Max(10, ReflectionCache.MaxPawnContextCount);
                 var settings = DistanceControlMod.Settings;
 
@@ -484,6 +492,78 @@ namespace RimTalkDistanceControl
                 return false;
 
             return true;
+        }
+    }
+
+    // ============================================================
+    // 5. Patch InteractionLogPatch.IsRecipientNearbyAndTalkable
+    //    Replace hardcoded 10f hearing range with configurable value
+    //    (method added in RimTalk v1.4.x; patch is skipped gracefully on older versions)
+    // ============================================================
+    [HarmonyPatch]
+    public static class Patch_InteractionLogPatch_IsRecipientNearbyAndTalkable
+    {
+        static MethodBase TargetMethod()
+        {
+            var type = AccessTools.TypeByName("RimTalk.Patch.InteractionLogPatch");
+            if (type == null)
+            {
+                Log.Warning("[RimTalk Distance Control] Type not found: RimTalk.Patch.InteractionLogPatch");
+                return null;
+            }
+            var method = AccessTools.Method(type, "IsRecipientNearbyAndTalkable", new[] { typeof(Pawn), typeof(Pawn) });
+            if (method == null)
+                Log.Warning("[RimTalk Distance Control] Method not found: IsRecipientNearbyAndTalkable");
+            return method;
+        }
+
+        static bool Prefix(Pawn initiator, Pawn recipient, ref bool __result)
+        {
+            try
+            {
+                if (initiator == null || recipient == null || recipient == initiator || recipient.Map != initiator.Map)
+                {
+                    __result = false;
+                    return false;
+                }
+
+                var recipientState = ReflectionCache.InvokeSingleArg(ReflectionCache.GetMethod, recipient);
+                var canGenMethod = ReflectionCache.CanGenerateTalkMethod;
+                if (recipientState == null || canGenMethod == null)
+                {
+                    if (canGenMethod == null) return true; // reflection unresolved — fall back to original
+                    __result = false;
+                    return false;
+                }
+                if (!(bool)canGenMethod.Invoke(recipientState, null))
+                {
+                    __result = false;
+                    return false;
+                }
+
+                float hearingLevel = recipient.health.capacities.GetLevel(PawnCapacityDefOf.Hearing);
+                if (hearingLevel <= 0f)
+                {
+                    __result = false;
+                    return false;
+                }
+
+                float detectionDistance = DistanceControlMod.Settings.HearingRange * hearingLevel;
+                if (!initiator.Position.InHorDistOf(recipient.Position, detectionDistance))
+                {
+                    __result = false;
+                    return false;
+                }
+
+                __result = initiator.GetRoom() == recipient.GetRoom() ||
+                           GenSight.LineOfSight(initiator.Position, recipient.Position, initiator.Map);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[RimTalk Distance Control] IsRecipientNearbyAndTalkable error: {ex.Message}");
+                return true; // fall back to original
+            }
         }
     }
 
