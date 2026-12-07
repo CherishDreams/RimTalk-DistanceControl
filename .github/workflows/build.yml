@@ -6,6 +6,9 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,6 +31,7 @@ jobs:
       run: |
         mkdir -p RimTalkDistanceControl/1.6/Assemblies
         cp -r About RimTalkDistanceControl/About
+        cp -r Languages RimTalkDistanceControl/Languages
         find 1.6/Assemblies -name '*.dll' -exec cp {} RimTalkDistanceControl/1.6/Assemblies/ \;
         zip -r RimTalkDistanceControl.zip RimTalkDistanceControl/
 
